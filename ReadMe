@@ -1,0 +1,219 @@
+# 📌 Task Management API (Spring Boot)
+
+## 🚀 Overview
+
+This project is a **Task Management REST API** built using **Java and Spring Boot**, following **Domain-Driven Design (DDD)** principles.
+
+The application allows users to:
+
+* Create tasks
+* Retrieve tasks
+* Update tasks
+* Delete tasks
+* List tasks with **pagination and filtering**
+
+---
+
+## 🧰 Tech Stack
+
+* Java 17+
+* Spring Boot
+* Maven
+* JUnit 5
+* Mockito
+
+---
+
+## 📂 Project Structure
+
+```
+com.taskmanagement
+│
+├── controller       # REST Controllers
+├── service          # Business Logic
+├── repository       # In-memory data storage
+├── model            # Entities and Enums
+├── dto              # Request DTOs
+├── exception        # Custom Exceptions & Handlers
+```
+
+---
+
+## ⚙️ Features Implemented
+
+### ✅ Core Features
+
+* Create Task (POST /tasks)
+* Get Task by ID (GET /tasks/{id})
+* Update Task (PUT /tasks/{id})
+* Delete Task (DELETE /tasks/{id})
+* List All Tasks (GET /tasks)
+
+### ✅ Bonus Features
+
+* Pagination (`page`, `size`)
+* Filtering by status (`PENDING`, `IN_PROGRESS`, `DONE`)
+* Due date validation (must be future date)
+
+---
+
+## 📦 Installation & Setup
+
+### 🔹 Prerequisites
+
+Make sure you have installed:
+
+* Java 17 or above
+* Maven 3.6+
+* Git (optional)
+
+---
+
+### 🔹 Step 1: Clone Repository
+
+```bash
+git clone <your-repo-link>
+cd task-management-api
+```
+
+---
+
+### 🔹 Step 2: Build the Project
+
+```bash
+mvn clean install
+```
+
+---
+
+### 🔹 Step 3: Run the Application
+
+```bash
+mvn spring-boot:run
+```
+
+---
+
+### 🔹 Application URL
+
+```
+http://localhost:8080
+```
+
+---
+
+## 📡 API Endpoints
+
+### 🔸 Create Task
+
+```
+POST /tasks
+```
+
+**Request Body:**
+
+```json
+{
+  "title": "Complete assignment",
+  "description": "Finish Spring Boot API",
+  "status": "PENDING",
+  "dueDate": "2026-05-10"
+}
+```
+
+---
+
+### 🔸 Get Task
+
+```
+GET /tasks/{id}
+```
+
+---
+
+### 🔸 Update Task
+
+```
+PUT /tasks/{id}
+```
+
+---
+
+### 🔸 Delete Task
+
+```
+DELETE /tasks/{id}
+```
+
+---
+
+### 🔸 List Tasks (Pagination + Filtering)
+
+```
+GET /tasks?page=0&size=5&status=PENDING
+```
+
+---
+
+## 🧪 Running Tests
+
+### Run all tests:
+
+```bash
+mvn test
+```
+
+### Test Types:
+
+* ✅ Unit Tests (Service, Controller)
+* ✅ Integration Tests (End-to-End API testing)
+
+---
+
+## ⚠️ Validation Rules
+
+* `title` → required
+* `dueDate` → required and must be a future date
+* `status` → defaults to `PENDING`
+
+---
+
+## ❌ Error Handling
+
+| Scenario       | Response |
+| -------------- | -------- |
+| Task not found | 404      |
+| Invalid input  | 400      |
+
+---
+
+## 🧠 Design Decisions
+
+* Used **DDD layering** for clean separation of concerns
+* Used **in-memory repository** as per requirements
+* Applied **sorting before pagination**
+* Implemented **exception handling using @RestControllerAdvice**
+* Used **Mockito for unit testing**
+
+---
+
+## 🔮 Future Improvements
+
+* Replace in-memory storage with database (MySQL/PostgreSQL)
+* Add authentication (JWT)
+* Add Swagger documentation
+* Use Spring Data JPA with Pageable
+
+---
+
+## 📬 Submission Notes
+
+* The project follows clean coding practices
+* Fully testable and modular design
+* Easy to extend and maintain
+
+---
+
+## 👨‍💻 Author
+
+Mahendra Suvarnaganti
